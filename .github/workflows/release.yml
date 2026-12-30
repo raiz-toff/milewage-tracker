@@ -11,6 +11,11 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    env:
+      KEYSTORE_B64: ${{ secrets.MILEWAGE_KEYSTORE_BASE64 }}
+      KEYSTORE_PASS: ${{ secrets.MILEWAGE_KEYSTORE_PASSWORD }}
+      KEY_ALIAS: ${{ secrets.MILEWAGE_KEY_ALIAS }}
+      KEY_PASS: ${{ secrets.MILEWAGE_KEY_PASSWORD }}
     steps:
       - uses: actions/checkout@v4
 
@@ -26,24 +31,24 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
 
       - name: Decode signing keystore
-        if: ${{ secrets.MILEWAGE_KEYSTORE_BASE64 != '' }}
+        if: env.KEYSTORE_B64 != ''
         run: |
           mkdir -p "$HOME/.milewage"
-          echo "${{ secrets.MILEWAGE_KEYSTORE_BASE64 }}" | base64 -d > "$HOME/.milewage/milewage-tracker.jks"
+          printf '%s' "$KEYSTORE_B64" | base64 -d > "$HOME/.milewage/milewage-tracker.jks"
           cat > "$HOME/.milewage/milewage-tracker.env" <<EOF
           MILEWAGE_KEYSTORE_PATH="$HOME/.milewage/milewage-tracker.jks"
-          MILEWAGE_KEYSTORE_PASSWORD="${{ secrets.MILEWAGE_KEYSTORE_PASSWORD }}"
-          MILEWAGE_KEY_ALIAS="${{ secrets.MILEWAGE_KEY_ALIAS }}"
-          MILEWAGE_KEY_PASSWORD="${{ secrets.MILEWAGE_KEY_PASSWORD }}"
+          MILEWAGE_KEYSTORE_PASSWORD="$KEYSTORE_PASS"
+          MILEWAGE_KEY_ALIAS="$KEY_ALIAS"
+          MILEWAGE_KEY_PASSWORD="$KEY_PASS"
           EOF
           chmod 600 "$HOME/.milewage/milewage-tracker.jks" "$HOME/.milewage/milewage-tracker.env"
 
       - name: Build and verify release artifacts
-        if: ${{ secrets.MILEWAGE_KEYSTORE_BASE64 != '' }}
+        if: env.KEYSTORE_B64 != ''
         run: ./build-release.sh
 
       - name: Publish GitHub Release
-        if: ${{ secrets.MILEWAGE_KEYSTORE_BASE64 != '' }}
+        if: env.KEYSTORE_B64 != ''
         uses: softprops/action-gh-release@v2
         with:
           files: |
