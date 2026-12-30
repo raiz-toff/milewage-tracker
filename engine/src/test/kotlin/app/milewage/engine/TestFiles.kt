@@ -12,12 +12,9 @@ import java.io.File
 
 /** Files the tests read: the TypeScript engine's fixtures by relative path, and this module's resources. */
 object TestFiles {
-    /** Gradle runs tests from the module directory, apps/android/engine. */
-    val repoRoot: File = File("../../..").canonicalFile
-
-    val goldenJson = File(repoRoot, "packages/track-engine/test/fixtures/golden.json")
-    val goldenShiftJson = File(repoRoot, "packages/track-engine/test/fixtures/golden-shift.json")
-    val conformanceFixturesJson = File(repoRoot, "packages/track-engine/conformance/fixtures.json")
+    val goldenJson: File = resource("golden.json")
+    val goldenShiftJson: File = resource("golden-shift.json")
+    val conformanceFixturesJson: File = resource("conformance-fixtures.json")
 
     /** The large, generated, gitignored cross-check files (README "Cross-check"). */
     val crosscheckDir = File("build/crosscheck")
