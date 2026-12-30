@@ -1,0 +1,5 @@
+-keep @kotlinx.serialization.Serializable class app.milewage.phone.ui.nav.** { *; }
+-dontwarn org.maplibre.**
+-keep class org.maplibre.** { *; }
+-keepattributes SourceFile,LineNumberTable
+-renamesourcefileattribute SourceFile

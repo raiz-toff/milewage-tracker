@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MileWage</string>
+    <string name="back">Back</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="done">Done</string>
+    <string name="next">Continue</string>
+    <string name="edit">Edit</string>
+
+    <string name="nav_home">Home</string>
+    <string name="nav_shifts">Shifts</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Onboarding -->
+    <string name="setup_title">Quick setup</string>
+    <string name="setup_subtitle">Everything stays on your phone. No account needed.</string>
+    <string name="setup_unit_label">Distance unit</string>
+    <string name="unit_km">Kilometres (km)</string>
+    <string name="unit_mi">Miles (mi)</string>
+    <string name="setup_vehicle_label">Vehicle name</string>
+    <string name="setup_vehicle_placeholder">My car</string>
+    <string name="setup_rate_label">Mileage rate (optional)</string>
+    <string name="setup_rate_hint">Leave blank to track distance only</string>
+    <string name="setup_currency_label">Currency</string>
+    <string name="setup_import_backup">Import backup (.milewage)</string>
+
+    <!-- Permissions -->
+    <string name="perm_title">Permissions</string>
+    <string name="perm_intro">Android pauses background GPS unless location and battery settings allow it.</string>
+    <string name="perm_set_up_later">Set up later</string>
+    <string name="perm_finish">Finish setup</string>
+    <string name="check_again">Check again</string>
+    <string name="perm_not_opened">Could not open that settings screen.</string>
+    <string name="open_app_settings">Open app settings</string>
+    <string name="perm_mode_none">Location is off or not allowed</string>
+    <string name="perm_mode_none_detail">Allow precise location before starting a shift.</string>
+    <string name="perm_mode_ok">Ready to record shifts</string>
+    <string name="perm_mode_ok_left">Finish the remaining steps so recording continues with the screen off.</string>
+    <string name="perm_mode_ok_all">Background location, notifications, and battery settings are ready.</string>
+    <string name="perm_all_the_time_option">Allow all the time</string>
+    <string name="perm_always_title">Background location (%1$s)</string>
+    <string name="perm_always_how">On the next screen, choose "%1$s".</string>
+    <string name="perm_choose">Choose "%1$s"</string>
+    <string name="perm_disclosure">MileWage uses background location only to log your mileage shifts and auto-recorded drives locally on your phone.</string>
+    <string name="perm_battery_samsung">On Samsung: App info → Battery → Unrestricted.</string>
+    <string name="perm_battery_other">In Battery usage, set MileWage to Unrestricted so long shifts are not cut short.</string>
+
+    <string name="perm_switch">Phone Location switch</string>
+    <string name="perm_location">Precise location</string>
+    <string name="perm_always">Background location</string>
+    <string name="perm_notifications">Notifications</string>
+    <string name="perm_battery">Unrestricted battery</string>
+    <string name="perm_local_network">Local network</string>
+
+    <string name="perm_switch_purpose">Turns on GPS on this phone.</string>
+    <string name="perm_location_purpose">Records accurate road distance during a shift.</string>
+    <string name="perm_always_purpose">Keeps recording when your phone is locked or in another app.</string>
+    <string name="perm_notifications_purpose">Shows your live shift timer and distance in the status bar.</string>
+    <string name="perm_battery_purpose" formatted="false">Stops Android from killing GPS during stops. Auto-record pauses below 15% battery.</string>
+    <string name="perm_local_network_purpose">Connects on your local network.</string>
+
+    <string name="perm_state_on">On</string>
+    <string name="perm_state_off">Off</string>
+    <string name="perm_state_unlimited">Unrestricted</string>
+    <string name="perm_state_limited">Restricted</string>
+    <string name="perm_state_done">Allowed</string>
+    <string name="perm_state_todo">Needed</string>
+    <string name="perm_state_approximate">Approximate only — switch to Precise</string>
+    <string name="perm_state_blocked">Turned off in system settings</string>
+    <string name="perm_state_waiting">Allow precise location first</string>
+
+    <string name="fix_location_settings">Turn on Location</string>
+    <string name="fix_battery_settings">Open battery settings</string>
+    <string name="perm_open_notification_settings">Open notification settings</string>
+    <string name="perm_allow_location">Allow precise location</string>
+    <string name="fix_notifications">Allow notifications</string>
+    <string name="perm_allow_local">Allow</string>
+
+    <!-- Home -->
+    <string name="period_today">Today</string>
+    <string name="period_week">This week</string>
+    <string name="period_month">This month</string>
+    <string name="stat_distance">Distance</string>
+    <string name="stat_business">Business</string>
+    <string name="stat_deduction">Est. deduction</string>
+    <string name="stat_shifts">Shifts</string>
+    <string name="start_shift">Start shift</string>
+    <string name="start_shift_vehicle">Start shift · %1$s</string>
+    <string name="end_shift">End shift</string>
+    <string name="running_time">Time</string>
+    <string name="running_recording">Recording</string>
+    <string name="running_recording_vehicle">Recording · %1$s</string>
+
+    <!-- Route & Detail -->
+    <string name="route_map_label">Shift route map</string>
+    <string name="route_start">Start</string>
+    <string name="route_end">End</string>
+    <string name="kind_business">Business</string>
+    <string name="kind_personal">Personal</string>
+
+    <!-- Licences -->
+    <string name="settings_licences">Open-source licences</string>
+    <string name="licences_app">Application</string>
+    <string name="licences_agpl">GNU Affero General Public License v3.0</string>
+    <string name="licences_libraries">Libraries</string>
+    <string name="licences_failed">Could not load licences</string>
+    <string name="licences_failed_body">The bundled licence list could not be read.</string>
+    <string name="licences_not_stated">Licence not stated</string>
+    <string name="licences_note">Built without proprietary tracking SDKs or Google Play Services.</string>
+
+    <!-- Themes -->
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+</resources>

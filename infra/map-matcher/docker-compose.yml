@@ -1,0 +1,26 @@
+services:
+  map-matcher:
+    build: .
+    container_name: milewage-map-matcher
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8090:8090"
+    environment:
+      - PORT=8090
+      - VALHALLA_URL=http://valhalla:8002
+      - RATE_LIMIT_PER_MIN=30
+    depends_on:
+      - valhalla
+
+  valhalla:
+    image: ghcr.io/gis-ops/docker-valhalla/valhalla:latest
+    container_name: milewage-valhalla
+    restart: unless-stopped
+    expose:
+      - "8002"
+    volumes:
+      - ./custom_files:/custom_files
+    environment:
+      - tile_urls=https://download.geofabrik.de/north-america/canada/ontario-latest.osm.pbf
+      - serve_tiles=True
+      - use_tiles_ignore_pbf=True
